@@ -1,0 +1,31 @@
+﻿@model List<Flight>
+@{
+    ViewBag.Title = "Airline Flights";
+}
+
+<h2>Flights</h2>
+<a asp-controller="Flight" asp-action="Add">Add a Flight</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr><th>Flight Number</th><th>From</th><th>To</th><th>Date</th><th>Price</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model) {
+            <tr>
+                <td>@movie.FlightNumber</td>
+                <td>@movie.SourceCity.FromCity</td>
+                <td>@movie.DestinationCity.ToCity</td>
+                <td>@movie.Date?.ToString("M/d/yyyy")</td>
+                <td>$@movie.Price</td>
+                <td>
+                    <a asp-controller="Flight" asp-action="Edit"
+                       asp-route-id="@movie.FlightId"
+                       asp-route-slug="@movie.Slug">Edit</a>
+                    <a asp-controller="Flight" asp-action="Delete"
+                       asp-route-id="@movie.FlightId"
+                       asp-route-slug="@movie.Slug">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
